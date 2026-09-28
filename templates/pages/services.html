@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Our Services | {{ site.site_name }}{% endblock %}
+{% block extra_css %}
+<style>
+.services-container{padding:60px 0;background:#f8fafc}
+.service-section{scroll-margin-top:150px;margin-bottom:60px}
+.service-section:last-child{margin-bottom:0}
+.service-card-main{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.05);transition:.3s}
+.service-card-main:hover{transform:translateY(-5px);box-shadow:0 15px 50px rgba(0,0,0,.1)}
+.service-image{width:100%;height:250px;object-fit:cover}
+.service-content{padding:30px}
+.service-content .icon-wrapper{width:60px;height:60px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#81c408;font-size:24px;margin-bottom:15px}
+.service-content h2{font-size:24px;font-weight:700;color:#1a202c}
+.service-content .description{color:#6c757d;line-height:1.8;margin-bottom:20px}
+.service-list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.service-list li{padding:6px 0 6px 30px;position:relative;color:#4a5568;font-size:14px}
+.service-list li::before{content:'✓';position:absolute;left:0;color:#81c408;font-weight:700}
+.btn-service{background:#81c408;color:#fff;padding:12px 30px;border-radius:50px;font-weight:600;display:inline-flex;align-items:center;gap:10px;margin-top:20px}
+.btn-service:hover{background:#6a9e06;color:#fff}
+.services-sidebar{position:sticky;top:140px}
+.sidebar-card{background:#fff;border-radius:15px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+.sidebar-card h5{font-weight:700;margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #f0f2f5}
+.sidebar-card ul{list-style:none;padding:0;margin:0}
+.sidebar-card li{padding:8px 0;border-bottom:1px solid #f8f9fa;font-size:14px}
+.sidebar-card li:last-child{border-bottom:none}
+.sidebar-card li a{color:#4a5568;display:block}
+.sidebar-card li a:hover{color:#81c408;padding-left:10px}
+.sidebar-card li a i{color:#81c408;margin-right:8px;width:20px}
+.sidebar-card li a.active{color:#81c408;font-weight:600;padding-left:15px;border-left:3px solid #81c408}
+@media(max-width:768px){.service-list{grid-template-columns:1fr}.services-sidebar{position:relative;top:0}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-banner"><div class="container text-center text-lg-start">
+    <nav><ol class="breadcrumb justify-content-center justify-content-lg-start">
+        <li class="breadcrumb-item"><a href="{% url 'products:home-view' %}"><i class="fas fa-home me-1"></i> Home</a></li>
+        <li class="breadcrumb-item active">Services</li></ol></nav>
+    <h1><i class="fas fa-tools me-3"></i>Our Services</h1>
+    <p>Professional sports equipment repair, maintenance, and customization services.</p>
+</div></div>
+
+<div class="services-container"><div class="container"><div class="row g-4">
+    <div class="col-lg-9">
+        {% for service in service_sections %}
+        <div id="{{ service.slug }}" class="service-section"><div class="service-card-main">
+            <img src="{{ service.image_url }}" alt="{{ service.title }}" class="service-image" loading="lazy">
+            <div class="service-content">
+                <div class="icon-wrapper"><i class="fas {{ service.icon }}"></i></div>
+                <h2>{{ service.title }}</h2>
+                <p class="description">{{ service.description }}</p>
+                <ul class="service-list">{% for item in service.services %}<li>{{ item }}</li>{% endfor %}</ul>
+                <a href="{% url 'contact:contact' %}" class="btn-service"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+            </div>
+        </div></div>
+        {% empty %}<p class="text-muted">No services published yet.</p>
+        {% endfor %}
+    </div>
+    <div class="col-lg-3"><div class="services-sidebar">
+        <div class="sidebar-card"><h5><i class="fas fa-list me-2"></i>Our Services</h5><ul>
+            {% for service in service_sections %}<li><a href="#{{ service.slug }}" class="sidebar-link"><i class="fas {{ service.icon }}"></i>{{ service.title }}</a></li>{% endfor %}
+        </ul></div>
+        <div class="sidebar-card mt-3"><h5><i class="fas fa-clock me-2"></i>Hours</h5><ul>
+            <li><strong>Monday - Friday</strong><br>9:00 AM - 9:00 PM</li>
+            <li><strong>Saturday</strong><br>10:00 AM - 8:00 PM</li>
+            <li><strong>Sunday</strong><br>Closed</li></ul></div>
+        <div class="sidebar-card mt-3"><h5><i class="fas fa-headset me-2"></i>Quick Contact</h5><ul>
+            <li><a href="tel:{{ site.contact_phone }}"><i class="fas fa-phone"></i>{{ site.contact_phone }}</a></li>
+            <li><a href="mailto:{{ site.contact_email }}"><i class="fas fa-envelope"></i>{{ site.contact_email }}</a></li>
+            <li><a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp Us</a></li>
+            <li><a href="{% url 'contact:contact' %}"><i class="fas fa-comment"></i>Send Message</a></li></ul></div>
+    </div></div>
+</div></div></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const links=document.querySelectorAll('.sidebar-link'),secs=document.querySelectorAll('.service-section');
+  links.forEach(l=>l.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}));
+  function hl(){let cur='';const y=window.scrollY+160;secs.forEach(s=>{if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight)cur=s.id});
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href').substring(1)===cur));}
+  window.addEventListener('scroll',hl);hl();
+});
+</script>
+{% endblock %}

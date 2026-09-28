@@ -1,0 +1,31 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load humanize %}
+{% block heading %}Dashboard Overview{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat"><small>Total Revenue</small><h3>Rs. {{ total_revenue|floatformat:0|intcomma }}</h3></div></div>
+  <div class="col-md-3"><div class="stat" style="border-color:#3182ce"><small>Orders ({{ pending_orders }} pending)</small><h3>{{ total_orders }}</h3></div></div>
+  <div class="col-md-3"><div class="stat" style="border-color:#dd6b20"><small>Customers</small><h3>{{ total_customers }}</h3></div></div>
+  <div class="col-md-3"><div class="stat" style="border-color:#805ad5"><small>Products ({{ low_stock }} low stock)</small><h3>{{ total_products }}</h3></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-8"><div class="card-x"><h6>Sales - last 6 months</h6><canvas id="salesChart" height="110"></canvas></div></div>
+  <div class="col-lg-4"><div class="card-x"><h6>Orders by status</h6><canvas id="statusChart"></canvas></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card-x"><h6>Recent Orders</h6><div class="table-responsive"><table class="table table-sm align-middle">
+    <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+    {% for o in recent_orders %}<tr><td><a href="{% url 'dashboard:order-detail' o.pk %}">{{ o.order_number }}</a></td><td>{{ o.customer.name }}</td><td>Rs. {{ o.total_amount|floatformat:0|intcomma }}</td><td><span class="badge bg-secondary">{{ o.get_status_display }}</span></td></tr>{% endfor %}
+  </table></div></div></div>
+  <div class="col-lg-4"><div class="card-x"><h6>Top Selling</h6>
+    {% for t in top_products %}<div class="d-flex justify-content-between small py-1"><span>{{ t.product_title|truncatechars:32 }}</span><strong>{{ t.qty }}</strong></div>{% empty %}<p class="text-muted small">No sales yet.</p>{% endfor %}
+    <hr><small class="text-muted">Unread messages: {{ unread_messages }}</small></div></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('salesChart'),{type:'line',data:{labels:{{ chart_labels|safe }},datasets:[{label:'Revenue (Rs.)',data:{{ chart_data|safe }},borderColor:'#81c408',backgroundColor:'rgba(129,196,8,.15)',fill:true,tension:.35}]},options:{plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:{{ status_labels|safe }},datasets:[{data:{{ status_data|safe }},backgroundColor:['#ecc94b','#4299e1','#9f7aea','#ed8936','#48bb78','#f56565']}]}});
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static %}
+<header class="site-header">
+    <div class="topbar d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <div>
+                <a href="tel:{{ site.contact_phone }}"><i class="fas fa-phone me-1"></i> {{ site.contact_phone }}</a>
+                <span class="mx-2">|</span>
+                <a href="mailto:{{ site.contact_email }}"><i class="fas fa-envelope me-1"></i> {{ site.contact_email }}</a>
+            </div>
+            <div><i class="fas fa-truck me-1"></i> Nationwide delivery &middot; Order easily via WhatsApp</div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'main:home-view' %}">
+                {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.site_name }}">{% else %}<img src="{% static 'images/logo.png' %}" alt="{{ site.site_name }}">{% endif %}
+            </a>
+            <div class="d-flex d-lg-none align-items-center gap-3">
+                <a href="{% url 'cart:cart-detail' %}" class="cart-btn"><i class="fas fa-shopping-bag"></i>{% if cart_item_count %}<span class="cart-badge">{{ cart_item_count }}</span>{% endif %}</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            </div>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'main:home-view' %}">Home</a></li>
+                    <li class="nav-item dropdown position-static">
+                        <a class="nav-link dropdown-toggle" href="{% url 'products:product-list' %}" data-bs-toggle="dropdown" data-bs-auto-close="outside">Categories</a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4">
+                                {% for cat in menu_categories %}
+                                <div class="col mega-col">
+                                    <h6><a href="{{ cat.get_absolute_url }}">{{ cat.title }}</a></h6>
+                                    <ul>
+                                        {% for sub in cat.children.all %}
+                                        {% if sub.is_active %}<li><a href="{{ sub.get_absolute_url }}">{{ sub.title }}</a></li>{% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'products:product-list' %}">Shop</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="{% url 'main:services' %}" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu">
+                            {% for s in menu_services %}
+                            <li><a class="dropdown-item" href="{% url 'main:services' %}#{{ s.slug }}"><i class="fas {{ s.icon }} me-2 text-success"></i>{{ s.title }}</a></li>
+                            {% endfor %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'main:services' %}">All Services</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'main:about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact:contact' %}">Contact</a></li>
+                </ul>
+                <form class="d-flex header-search me-3 my-2 my-lg-0" action="{% url 'products:product-list' %}" method="get">
+                    <input class="form-control form-control-sm rounded-pill" type="search" name="q" placeholder="Search products..." value="{{ query|default:'' }}">
+                </form>
+                <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" class="btn btn-wa me-3 d-none d-xl-inline-block"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
+                <a href="{% url 'cart:cart-detail' %}" class="cart-btn d-none d-lg-inline-block"><i class="fas fa-shopping-bag"></i>{% if cart_item_count %}<span class="cart-badge">{{ cart_item_count }}</span>{% endif %}</a>
+            </div>
+        </div>
+    </nav>
+</header>

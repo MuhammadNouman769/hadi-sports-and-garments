@@ -1,0 +1,15 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load humanize %}
+{% block heading %}Orders{% endblock %}
+{% block content %}
+<div class="card-x">
+<form class="d-flex gap-2 mb-3"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Order #, name, phone">
+<select name="status" class="form-select form-select-sm" style="max-width:170px"><option value="">All statuses</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<button class="btn btn-sm btn-g">Filter</button></form>
+<div class="table-responsive"><table class="table table-hover align-middle small">
+<thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th></th></tr></thead>
+{% for o in page_obj %}<tr><td class="fw-semibold">{{ o.order_number }}</td><td>{{ o.customer.name }}<br><small class="text-muted">{{ o.customer.phone }}</small></td>
+<td>{{ o.item_count }}</td><td>Rs. {{ o.total_amount|floatformat:0|intcomma }}</td><td><span class="badge bg-secondary">{{ o.get_status_display }}</span></td>
+<td>{{ o.created_at|date:"d M Y" }}</td><td><a href="{% url 'dashboard:order-detail' o.pk %}" class="btn btn-sm btn-outline-primary">View</a></td></tr>{% endfor %}
+</table></div>{% include 'dashboard/_pager.html' %}</div>
+{% endblock %}

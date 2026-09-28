@@ -1,0 +1,54 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'images/logo.png' %}{% endif %}" alt="{{ site.site_name }}" style="height:70px" class="mb-3">
+                <p>{{ site.about_text }}</p>
+                <div class="social">
+                    {% if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>{% endif %}
+                    {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank"><i class="fab fa-instagram"></i></a>{% endif %}
+                    {% if site.twitter_url %}<a href="{{ site.twitter_url }}" target="_blank"><i class="fab fa-x-twitter"></i></a>{% endif %}
+                    {% if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank"><i class="fab fa-youtube"></i></a>{% endif %}
+                    <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="{% url 'main:home-view' %}">Home</a></li>
+                    <li><a href="{% url 'products:product-list' %}">Shop</a></li>
+                    <li><a href="{% url 'main:services' %}">Services</a></li>
+                    <li><a href="{% url 'main:about' %}">About Us</a></li>
+                    <li><a href="{% url 'main:faqs' %}">FAQs</a></li>
+                    <li><a href="{% url 'contact:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Top Categories</h5>
+                <ul>
+                    {% for cat in menu_categories|slice:":6" %}
+                    <li><a href="{{ cat.get_absolute_url }}">{{ cat.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h5>Contact Us</h5>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt me-2 text-success"></i>{{ site.address }}</li>
+                    <li><i class="fas fa-phone me-2 text-success"></i><a href="tel:{{ site.contact_phone }}">{{ site.contact_phone }}</a></li>
+                    <li><i class="fab fa-whatsapp me-2 text-success"></i><a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank">+{{ site.whatsapp_number }}</a></li>
+                    <li><i class="fas fa-envelope me-2 text-success"></i><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom d-flex flex-wrap justify-content-between">
+            <div>{{ site.copyright_text }}</div>
+            <div>
+                <a href="{% url 'main:privacy-policy' %}">Privacy Policy</a> &middot;
+                <a href="{% url 'main:terms-of-use' %}">Terms of Use</a> &middot;
+                <a href="{% url 'main:sitemap' %}">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>

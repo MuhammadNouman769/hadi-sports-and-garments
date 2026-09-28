@@ -1,0 +1,20 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block heading %}{% if obj and label != 'Site Settings' %}Edit{% elif label != 'Site Settings' %}Add{% endif %} {{ label }}{% endblock %}
+{% block content %}
+<div class="card-x" style="max-width:900px">
+{% if label == 'Site Settings' %}<div class="alert alert-info small"><i class="fab fa-whatsapp me-1"></i>Change the WhatsApp number (digits only with country code, e.g. 923001234567) and contact email here. Website, buttons and order links update instantly.</div>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="row g-3">
+  {% for f in form %}
+    <div class="{% if f.field.widget.input_type == 'checkbox' %}col-md-6{% else %}col-md-6{% endif %}">
+      {% if f.field.widget.input_type == 'checkbox' %}<div class="form-check mt-4">{{ f }}<label class="form-check-label">{{ f.label }}</label></div>
+      {% else %}<label class="form-label small fw-semibold">{{ f.label }}</label>{{ f }}{% endif %}
+      {% if f.help_text %}<div class="form-text">{{ f.help_text }}</div>{% endif %}
+      {% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+  <div class="mt-4"><button class="btn btn-g px-4">Save</button> <a href="{% url back %}" class="btn btn-light">Cancel</a></div>
+</form></div>
+{% endblock %}

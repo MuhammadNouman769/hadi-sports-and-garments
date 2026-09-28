@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}{% if current_category %}{{ current_category.title }}{% else %}Shop{% endif %} | {{ site.site_name }}{% endblock %}
+{% block content %}
+<div class="page-banner"><div class="container text-center">
+    <nav><ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="{% url 'products:home-view' %}">Home</a></li>
+        <li class="breadcrumb-item active">{% if current_category %}{{ current_category.title }}{% else %}Shop{% endif %}</li></ol></nav>
+    <h1>{% if current_category %}{{ current_category.title }}{% else %}All Products{% endif %}</h1>
+</div></div>
+<section class="section"><div class="container"><div class="row g-4">
+    <aside class="col-lg-3"><div class="filter-card">
+        <h6 class="fw-bold mb-3">Categories</h6>
+        <a href="{% url 'products:product-list' %}" class="{% if not current_category %}active{% endif %}">All Products</a>
+        {% for c in all_categories %}<a href="{{ c.get_absolute_url }}" class="{% if current_category.id == c.id or current_category.parent_id == c.id %}active{% endif %}">{{ c.title }}</a>{% endfor %}
+    </div></aside>
+    <div class="col-lg-9">
+        <form class="d-flex flex-wrap gap-2 mb-4" method="get">
+            <input class="form-control" style="max-width:280px" name="q" value="{{ query }}" placeholder="Search products...">
+            <select name="sort" class="form-select" style="max-width:200px" onchange="this.form.submit()">
+                <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                <option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option></select>
+            <button class="btn btn-hs">Search</button>
+        </form>
+        <div class="row g-4 row-cols-2 row-cols-md-3">
+            {% for p in products %}<div class="col">{% include 'products/_card.html' %}</div>
+            {% empty %}<p class="text-muted">No products found.</p>{% endfor %}
+        </div>
+        {% if page_obj.has_other_pages %}
+        <nav class="mt-5"><ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&sort={{ sort }}">&laquo;</a></li>{% endif %}
+            {% for n in page_obj.paginator.page_range %}<li class="page-item {% if n == page_obj.number %}active{% endif %}"><a class="page-link" href="?page={{ n }}&q={{ query }}&sort={{ sort }}">{{ n }}</a></li>{% endfor %}
+            {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}&sort={{ sort }}">&raquo;</a></li>{% endif %}
+        </ul></nav>{% endif %}
+    </div>
+</div></div></section>
+{% endblock %}

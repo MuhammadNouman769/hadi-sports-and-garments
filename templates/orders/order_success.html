@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Order Placed | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container text-center" style="max-width:640px">
+    <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+    <h2 class="fw-bold">Order {{ order.order_number }} placed!</h2>
+    <p class="text-muted">One last step: tap the button below to send your order details to us on WhatsApp so we can confirm it.</p>
+    <a href="{{ whatsapp_link }}" target="_blank" class="btn btn-wa btn-lg px-5 mb-3"><i class="fab fa-whatsapp me-2"></i>Send Order on WhatsApp</a>
+    <div class="filter-card text-start mt-3">
+        {% for i in order.items.all %}<div class="d-flex justify-content-between"><span>{{ i.product_title }} &times; {{ i.quantity }}</span><span>Rs. {{ i.total_price }}</span></div>{% endfor %}
+        <hr><div class="d-flex justify-content-between fw-bold"><span>Total</span><span>Rs. {{ order.total_amount }}</span></div></div>
+    <div class="mt-4"><a href="{% url 'orders:order-invoice' order.order_number %}" class="btn btn-outline-hs me-2" target="_blank">View Receipt</a>
+        <a href="{% url 'main:home-view' %}" class="btn btn-hs">Continue Shopping</a></div>
+</div></section>
+{% endblock %}

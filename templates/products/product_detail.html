@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}{{ product.title }} | {{ site.site_name }}{% endblock %}
+{% block content %}
+<div class="page-banner" style="padding:35px 0"><div class="container">
+    <nav><ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'products:home-view' %}">Home</a></li>
+        {% if product.category %}<li class="breadcrumb-item"><a href="{{ product.category.get_absolute_url }}">{{ product.category.title }}</a></li>{% endif %}
+        <li class="breadcrumb-item active">{{ product.title }}</li></ol></nav>
+</div></div>
+<section class="section"><div class="container"><div class="row g-5">
+    <div class="col-md-5">
+        <div class="pd-gallery">
+            <div class="pd-main" id="pdMain" title="Hover to zoom, click for full view">
+                <img id="pdMainImg" src="{{ product.gallery_images.0 }}" alt="{{ product.title }}">
+                <span class="pd-hint"><i class="fas fa-search-plus me-1"></i>Click to enlarge</span>
+            </div>
+            {% if product.gallery_images|length > 1 %}
+            <div class="pd-thumbs">
+                {% for img in product.gallery_images %}
+                <button type="button" class="pd-thumb {% if forloop.first %}active{% endif %}" data-src="{{ img }}"><img src="{{ img }}" alt="Image {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>{% endif %}
+        </div>
+    </div>
+    <div class="col-md-7">
+        <h2 class="fw-bold">{{ product.title }}</h2>
+        <div class="stars mb-2">{% for i in "12345" %}<i class="{% if forloop.counter <= product.average_rating %}fas{% else %}far{% endif %} fa-star"></i>{% endfor %} <small class="text-muted">{{ product.average_rating }} ({{ product.review_count }} reviews)</small></div>
+        <h3 class="price">Rs. {{ product.final_price|floatformat:0|intcomma }}
+            {% if product.discount_price %}<small class="old-price ms-2">Rs. {{ product.price|floatformat:0|intcomma }}</small> <span class="badge bg-danger">-{{ product.discount_percent }}%</span>{% endif %}</h3>
+        <p class="text-muted">{{ product.short_description }}</p>
+        <ul class="list-unstyled small text-muted">
+            <li><strong>SKU:</strong> {{ product.sku }}</li><li><strong>Brand:</strong> {{ product.brand }}</li>
+            <li><strong>Availability:</strong> {% if product.in_stock %}<span class="text-success">In stock ({{ product.stock }})</span>{% else %}<span class="text-danger">Out of stock</span>{% endif %}</li></ul>
+        {% if product.in_stock %}
+        <form method="post" action="{% url 'cart:cart-add' product.id %}" class="d-flex gap-2 my-4">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="width:90px">
+            <button class="btn btn-hs"><i class="fas fa-cart-plus me-1"></i>Add to Cart</button>
+            <a class="btn btn-wa" target="_blank" href="https://wa.me/{{ site.whatsapp_number }}?text=I%20want%20to%20order%20{{ product.title|urlencode }}%20(SKU%20{{ product.sku }})"><i class="fab fa-whatsapp me-1"></i>Order</a>
+        </form>{% endif %}
+        <h5 class="mt-4">Description</h5><p class="text-muted">{{ product.description|linebreaksbr }}</p>
+    </div>
+</div>
+<hr class="my-5">
+<div class="row g-5"><div class="col-lg-7">
+    <h4 class="mb-4">Customer Reviews</h4>
+    {% for r in reviews %}<div class="testi-card mb-3"><div class="stars">{% for i in "12345" %}<i class="{% if forloop.counter <= r.rating %}fas{% else %}far{% endif %} fa-star"></i>{% endfor %}</div>
+        <p class="mb-1 mt-2">{{ r.comment }}</p><small class="text-muted">{{ r.customer_name }} &middot; {{ r.created_at|date:"M d, Y" }}</small></div>
+    {% empty %}<p class="text-muted">No reviews yet. Be the first!</p>{% endfor %}
+</div>
+<div class="col-lg-5"><div class="filter-card"><h5>Write a review</h5>
+    <form method="post">{% csrf_token %}
+        <input class="form-control mb-2" name="customer_name" placeholder="Your name" required>
+        <input class="form-control mb-2" type="email" name="customer_email" placeholder="Email (optional)">
+        <select class="form-select mb-2" name="rating" required><option value="">Rating</option>{% for i in "54321" %}<option value="{{ i }}">{{ i }} star{{ i|pluralize }}</option>{% endfor %}</select>
+        <textarea class="form-control mb-2" name="comment" rows="3" placeholder="Your review" required></textarea>
+        <button class="btn btn-hs">Submit Review</button></form></div></div></div>
+{% if related_products %}
+<h4 class="mt-5 mb-4">Related Products</h4>
+<div class="row g-4 row-cols-2 row-cols-md-4">{% for p in related_products %}<div class="col">{% include 'products/_card.html' %}</div>{% endfor %}</div>{% endif %}
+</div></section>
+<div class="modal fade" id="pdModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content bg-dark">
+    <div class="modal-header border-0 py-2">
+        <div class="btn-group btn-group-sm">
+            <button type="button" class="btn btn-light" id="zoomOut" title="Zoom out"><i class="fas fa-search-minus"></i></button>
+            <button type="button" class="btn btn-light" id="zoomReset" title="Reset">100%</button>
+            <button type="button" class="btn btn-light" id="zoomIn" title="Zoom in"><i class="fas fa-search-plus"></i></button>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body p-0"><div class="pd-lightbox" id="pdLight"><img id="pdLightImg" src="" alt=""></div>
+        {% if product.gallery_images|length > 1 %}<div class="pd-thumbs justify-content-center py-3" id="pdLightThumbs">
+            {% for img in product.gallery_images %}<button type="button" class="pd-thumb" data-src="{{ img }}"><img src="{{ img }}" alt=""></button>{% endfor %}
+        </div>{% endif %}
+    </div>
+</div></div></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+  const mainImg=document.getElementById('pdMainImg'), main=document.getElementById('pdMain');
+  const lightImg=document.getElementById('pdLightImg'), light=document.getElementById('pdLight');
+  let scale=1, modal;
+  function setActive(container, src){container.querySelectorAll('.pd-thumb').forEach(t=>t.classList.toggle('active',t.dataset.src===src));}
+  function show(src){mainImg.src=src;setActive(document.querySelector('.pd-thumbs'),src);}
+  // thumbnails (click or hover) switch the main image one by one
+  document.querySelectorAll('.pd-gallery .pd-thumb').forEach(t=>{
+    t.addEventListener('click',()=>show(t.dataset.src));
+    t.addEventListener('mouseenter',()=>show(t.dataset.src));
+  });
+  // hover zoom (magnifier) on desktop
+  main.addEventListener('mousemove',e=>{const r=main.getBoundingClientRect();
+    mainImg.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';mainImg.style.transform='scale(2)';});
+  main.addEventListener('mouseleave',()=>{mainImg.style.transform='scale(1)';});
+  // lightbox with zoom in / out
+  function applyZoom(){lightImg.style.transform='scale('+scale+')';document.getElementById('zoomReset').textContent=Math.round(scale*100)+'%';light.style.overflow=scale>1?'auto':'hidden';}
+  function setScale(v){scale=Math.min(4,Math.max(0.5,v));applyZoom();}
+  main.addEventListener('click',()=>{lightImg.src=mainImg.src;scale=1;applyZoom();setActive(document.getElementById('pdLightThumbs')||document.body,mainImg.src);
+    modal=modal||new bootstrap.Modal(document.getElementById('pdModal'));modal.show();});
+  document.getElementById('zoomIn').onclick=()=>setScale(scale+0.5);
+  document.getElementById('zoomOut').onclick=()=>setScale(scale-0.5);
+  document.getElementById('zoomReset').onclick=()=>setScale(1);
+  light.addEventListener('wheel',e=>{e.preventDefault();setScale(scale+(e.deltaY<0?0.25:-0.25));},{passive:false});
+  const lt=document.getElementById('pdLightThumbs');
+  if(lt)lt.querySelectorAll('.pd-thumb').forEach(t=>t.addEventListener('click',()=>{lightImg.src=t.dataset.src;setActive(lt,t.dataset.src);show(t.dataset.src);scale=1;applyZoom();}));
+})();
+</script>
+{% endblock %}

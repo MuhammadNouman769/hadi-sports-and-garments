@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Your Cart | {{ site.site_name }}{% endblock %}
+{% block content %}
+<div class="page-banner" style="padding:40px 0"><div class="container text-center"><h1>Shopping Cart</h1></div></div>
+<section class="section"><div class="container">
+{% if cart|length %}
+<div class="row g-4"><div class="col-lg-8">
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Product</th><th>Price</th><th style="width:150px">Qty</th><th>Total</th><th></th></tr></thead>
+        <tbody>{% for item in cart %}<tr>
+            <td><a href="{{ item.product.get_absolute_url }}" class="fw-semibold text-dark">{{ item.product.title }}</a></td>
+            <td>Rs. {{ item.price|floatformat:0|intcomma }}</td>
+            <td><form method="post" action="{% url 'cart:cart-update' item.product.id %}" class="d-flex gap-1">{% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-hs">Update</button></form></td>
+            <td class="fw-bold">Rs. {{ item.total_price|floatformat:0|intcomma }}</td>
+            <td><a href="{% url 'cart:cart-remove' item.product.id %}" class="text-danger"><i class="fas fa-trash"></i></a></td></tr>{% endfor %}</tbody></table></div>
+</div>
+<div class="col-lg-4"><div class="filter-card"><h5>Order Summary</h5>
+    <div class="d-flex justify-content-between"><span>Subtotal</span><strong>Rs. {{ cart_total_price|floatformat:0|intcomma }}</strong></div>
+    <small class="text-muted">Shipping calculated at checkout</small>
+    <a href="{% url 'orders:checkout' %}" class="btn btn-hs w-100 mt-3">Proceed to Checkout</a>
+    <a href="{% url 'products:product-list' %}" class="btn btn-outline-hs w-100 mt-2">Continue Shopping</a></div></div></div>
+{% else %}
+<div class="text-center py-5"><i class="fas fa-shopping-bag fa-4x text-muted mb-3"></i><h4>Your cart is empty</h4><a href="{% url 'products:product-list' %}" class="btn btn-hs mt-3">Start Shopping</a></div>
+{% endif %}
+</div></section>
+{% endblock %}

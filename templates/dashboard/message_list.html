@@ -1,0 +1,10 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block heading %}Contact Messages{% endblock %}
+{% block content %}
+{% for m in page_obj %}<div class="card-x mb-3 {% if not m.is_read %}border border-success{% endif %}">
+<div class="d-flex justify-content-between"><strong>{{ m.name }} <small class="text-muted">&lt;{{ m.email }}&gt; {{ m.phone }}</small></strong><small class="text-muted">{{ m.created_at|date:"d M Y H:i" }}</small></div>
+<div class="small fw-semibold">{{ m.subject }}</div><p class="mb-2 small">{{ m.message }}</p>
+{% if not m.is_read %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ m.id }}"><button class="btn btn-sm btn-outline-success">Mark as read</button></form>{% endif %}</div>
+{% empty %}<div class="card-x text-muted">No messages yet.</div>{% endfor %}
+{% include 'dashboard/_pager.html' %}
+{% endblock %}

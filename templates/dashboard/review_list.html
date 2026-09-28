@@ -1,0 +1,11 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block heading %}Product Reviews{% endblock %}
+{% block content %}
+<div class="card-x"><div class="table-responsive"><table class="table table-hover small align-middle">
+<thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Status</th><th></th></tr></thead>
+{% for r in page_obj %}<tr><td>{{ r.product.title|truncatechars:28 }}</td><td>{{ r.customer_name }}</td><td class="text-warning">{{ r.rating }} <i class="fas fa-star"></i></td><td>{{ r.comment|truncatechars:70 }}</td>
+<td>{% if r.is_approved %}<span class="badge bg-success">Visible</span>{% else %}<span class="badge bg-secondary">Hidden</span>{% endif %}</td>
+<td class="text-end"><form method="post" action="{% url 'dashboard:review-toggle' r.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">{% if r.is_approved %}Hide{% else %}Approve{% endif %}</button></form>
+{% url 'dashboard:review-delete' r.pk as del_url %}{% include 'dashboard/_del.html' %}</td></tr>{% endfor %}
+</table></div>{% include 'dashboard/_pager.html' %}</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="testi-card">
+    <div class="stars mb-2">{% for i in "12345" %}<i class="{% if forloop.counter <= t.rating %}fas{% else %}far{% endif %} fa-star"></i>{% endfor %}</div>
+    <p class="text-muted">"{{ t.message }}"</p>
+    <div class="d-flex align-items-center gap-3 mt-3">
+        <img src="{{ t.photo_url }}" alt="{{ t.customer_name }}">
+        <div><strong>{{ t.customer_name }}</strong><br><small class="text-muted">{{ t.customer_role }}</small></div>
+    </div>
+</div>

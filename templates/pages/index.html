@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block content %}
+<section class="hero" {% if site.banner_image %}style="background:linear-gradient(120deg,rgba(26,32,44,.85),rgba(26,32,44,.5)),url('{{ site.banner_image.url }}') center/cover"{% endif %}>
+    <div class="container">
+        <div class="row"><div class="col-lg-7">
+            <span class="badge bg-warning text-dark mb-3">{{ site.tagline }}</span>
+            <h1>{{ site.banner_title }}</h1>
+            <p class="lead my-4">{{ site.banner_subtitle }}</p>
+            <a href="{% url 'products:product-list' %}" class="btn btn-hs btn-lg me-2">Shop Now</a>
+            <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" class="btn btn-wa btn-lg"><i class="fab fa-whatsapp me-1"></i> Order on WhatsApp</a>
+        </div></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="section-title">Shop by <span>Sport</span></h2><p class="text-muted">Everything you need for your game</p></div>
+        <div class="row g-3 row-cols-2 row-cols-md-4">
+            {% for c in top_categories %}
+            <div class="col"><a href="{{ c.get_absolute_url }}" class="cat-card"><i class="fas fa-medal"></i><h6 class="mb-0">{{ c.title }}</h6><small class="text-muted">{{ c.children.count }} sub-categories</small></a></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="section-title">Featured <span>Products</span></h2></div>
+        <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-4">
+            {% for p in featured_products %}<div class="col">{% include 'products/_card.html' %}</div>{% endfor %}
+        </div>
+        <div class="text-center mt-5"><a href="{% url 'products:product-list' %}" class="btn btn-outline-hs px-4">View All Products</a></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="section-title">New <span>Arrivals</span></h2></div>
+        <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-4">
+            {% for p in new_arrivals %}<div class="col">{% include 'products/_card.html' %}</div>{% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if services %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="section-title">Our <span>Services</span></h2><p class="text-muted">Repair, maintenance and customization by experts</p></div>
+        <div class="row g-4">
+            {% for s in services %}
+            <div class="col-md-6 col-lg-3"><div class="service-mini"><i class="fas {{ s.icon }} mb-3"></i><h5>{{ s.title }}</h5><p class="text-muted small">{{ s.description|truncatechars:90 }}</p><a href="{% url 'main:services' %}#{{ s.slug }}">Learn more &rarr;</a></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="section-title">What Customers <span>Say</span></h2></div>
+        <div class="row g-4">
+            {% for t in testimonials %}<div class="col-md-6 col-lg-4">{% include 'testimonials/testimonial.html' %}</div>{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" style="background:var(--hs-green)">
+    <div class="container text-center text-white">
+        <h2 class="fw-bold">Ready to order? Just message us on WhatsApp</h2>
+        <p>We confirm every order personally and deliver nationwide.</p>
+        <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" class="btn btn-light btn-lg rounded-pill px-5"><i class="fab fa-whatsapp text-success me-2"></i>Chat Now</a>
+    </div>
+</section>
+{% endblock %}

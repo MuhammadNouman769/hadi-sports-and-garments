@@ -1,0 +1,9 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block heading %}Customers{% endblock %}
+{% block content %}
+<div class="card-x"><form class="d-flex gap-2 mb-3"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Name, phone, email"><button class="btn btn-sm btn-g">Search</button></form>
+<div class="table-responsive"><table class="table table-hover small align-middle">
+<thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>City</th><th>Orders</th><th>Joined</th></tr></thead>
+{% for c in page_obj %}<tr><td>{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.email|default:"-" }}</td><td>{{ c.city }}</td><td>{{ c.order_count }}</td><td>{{ c.created_at|date:"d M Y" }}</td></tr>{% endfor %}
+</table></div>{% include 'dashboard/_pager.html' %}</div>
+{% endblock %}

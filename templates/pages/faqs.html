@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}FAQs | {{ site.site_name }}{% endblock %}
+{% block content %}
+<div class="page-banner"><div class="container text-center">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="{% url 'products:home-view' %}"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="breadcrumb-item active">FAQs</li></ol></nav>
+    <h1>FAQs</h1><p class="mb-0">Answers to common questions</p>
+</div></div>
+<section class="section"><div class="container" style="max-width:850px">
+    <div class="accordion" id="faqAcc">
+        {% for f in faq_list %}
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" data-bs-toggle="collapse" data-bs-target="#f{{ f.id }}">{{ f.question }}</button></h2>
+        <div id="f{{ f.id }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAcc"><div class="accordion-body text-muted">{{ f.answer }}</div></div></div>
+        {% empty %}<p class="text-muted text-center">No FAQs yet.</p>{% endfor %}
+    </div>
+</div></section>
+{% endblock %}

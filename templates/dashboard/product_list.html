@@ -1,0 +1,18 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load humanize %}
+{% block heading %}Products{% endblock %}
+{% block content %}
+<div class="card-x">
+<div class="d-flex justify-content-between mb-3"><form class="d-flex gap-2"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Search title / SKU"><button class="btn btn-sm btn-g">Search</button></form>
+<a href="{% url 'dashboard:product-add' %}" class="btn btn-sm btn-g"><i class="fas fa-plus me-1"></i>Add Product</a></div>
+<div class="table-responsive"><table class="table table-hover align-middle small">
+<thead><tr><th></th><th>Title</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+{% for p in page_obj %}<tr>
+<td><img src="{{ p.image_url }}" width="42" height="42" style="object-fit:cover;border-radius:8px"></td>
+<td>{{ p.title }}<br><small class="text-muted">{{ p.sku }}</small></td><td>{{ p.category.title|default:"-" }}</td>
+<td>Rs. {{ p.final_price|floatformat:0|intcomma }}</td><td class="{% if p.stock <= 5 %}text-danger fw-bold{% endif %}">{{ p.stock }}</td>
+<td>{% if p.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Hidden</span>{% endif %}{% if p.is_featured %} <span class="badge bg-warning text-dark">Featured</span>{% endif %}</td>
+<td class="text-end"><a href="{% url 'dashboard:product-edit' p.pk %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+{% url 'dashboard:product-delete' p.pk as del_url %}{% include 'dashboard/_del.html' %}</td></tr>{% endfor %}
+</table></div>{% include 'dashboard/_pager.html' %}</div>
+{% endblock %}

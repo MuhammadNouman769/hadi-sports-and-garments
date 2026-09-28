@@ -1,0 +1,10 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block heading %}Services{% endblock %}
+{% block content %}
+<div class="card-x"><div class="text-end mb-3"><a href="{% url 'dashboard:service-add' %}" class="btn btn-sm btn-g"><i class="fas fa-plus me-1"></i>Add Service</a></div>
+<table class="table table-hover small align-middle"><thead><tr><th>Order</th><th>Title</th><th>Icon</th><th>Status</th><th></th></tr></thead>
+{% for s in items %}<tr><td>{{ s.display_order }}</td><td>{{ s.title }}</td><td><i class="fas {{ s.icon }}"></i> {{ s.icon }}</td>
+<td>{% if s.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Hidden</span>{% endif %}</td>
+<td class="text-end"><a href="{% url 'dashboard:service-edit' s.pk %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+{% url 'dashboard:service-delete' s.pk as del_url %}{% include 'dashboard/_del.html' %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt {{ order.order_number }}</title>
+<style>body{font-family:Arial,sans-serif;max-width:720px;margin:30px auto;color:#222}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}h1{color:#6a9e06}@media print{button{display:none}}</style></head>
+<body><button onclick="window.print()">Print / Save as PDF</button>
+<h1>{{ site.site_name }}</h1><p>{{ site.address }} &middot; {{ site.contact_phone }} &middot; {{ site.contact_email }}</p>
+<h3>Receipt {{ order.order_number }}</h3><p>Date: {{ order.created_at|date:"d M Y" }}<br>Customer: {{ order.customer.name }}, {{ order.customer.phone }}<br>{{ order.customer.address }}, {{ order.customer.city }}<br>Payment: {{ order.payment_method }} &middot; Status: {{ order.get_status_display }}</p>
+<table><tr><th>Item</th><th>Qty</th><th class="r">Price</th><th class="r">Total</th></tr>
+{% for i in order.items.all %}<tr><td>{{ i.product_title }}</td><td>{{ i.quantity }}</td><td class="r">{{ i.price }}</td><td class="r">{{ i.total_price }}</td></tr>{% endfor %}
+<tr><td colspan="3" class="r">Subtotal</td><td class="r">{{ order.subtotal }}</td></tr>
+<tr><td colspan="3" class="r">Shipping</td><td class="r">{{ order.shipping_fee }}</td></tr>
+<tr><td colspan="3" class="r"><strong>Total</strong></td><td class="r"><strong>Rs. {{ order.total_amount }}</strong></td></tr></table></body></html>
