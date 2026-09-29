@@ -31,7 +31,7 @@ class ProductForm(BootstrapMixin, forms.ModelForm):
 class CategoryForm(BootstrapMixin, forms.ModelForm):
     class Meta:
         model = ProductCategory
-        fields = ['title', 'slug', 'parent', 'icon', 'image', 'display_order', 'is_active']
+        fields = ['title', 'slug', 'parent', 'nav_group', 'icon', 'image', 'display_order', 'is_active']
 
 
 class SiteSettingsForm(BootstrapMixin, forms.ModelForm):

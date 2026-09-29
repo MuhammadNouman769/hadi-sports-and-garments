@@ -50,8 +50,26 @@ CATEGORIES = {
     "Padel Tennis": ("table-tennis", ["Padel Accessories", "Padel Balls", "Padel Footwear", "Padel Racket Bags"]),
     "Snooker & Pool": ("bullseye", ["Cue Cases", "Pool Tables", "Snooker Accessories"]),
     "Hockey": ("hockey-puck", ["Hockey Sticks", "Hockey Gloves", "Hockey Bags", "Hockey Grips"]),
-    "Sports Accessories": ("bag-shopping", ["Sports Bags", "Gym Bags", "Water Bottles", "Shakers", "Caps", "Socks", "Towels", "Sports Watches", "Sports Eyewear", "Headbands"]),
 }
+
+# Top-level ACCESSORY categories (grouped separately in the header's "Accessories" menu)
+ACCESSORY_CATEGORIES = {
+    "Bags & Backpacks": ("bag", ["Sports Bags", "Gym Bags", "Backpacks", "Duffel Bags"]),
+    "Sports Watches": ("clock", ["Activity Trackers", "Sport Watches For Men", "Sport Watches For Women"]),
+    "Caps": ("hat-cowboy", ["Baseball Caps", "Running Caps", "Golf Caps", "Sports Caps"]),
+    "Water Bottles": ("tint", ["500 ml and Below", "501 to 1000 ml", "1001 to 1500 ml", "1501 to 2000 ml"]),
+    "Shakers": ("blender", ["Shakers (upto 500 ml)", "Shakers (501-750 ml)", "Shakers (751-1000 ml)"]),
+    "Socks": ("socks", ["Football Socks", "Running Socks", "Tennis Socks", "Gym Socks"]),
+    "Towels": ("shapes", ["Gym Towels", "Swimming Towels", "Sports Towels"]),
+    "Sports Eyewear": ("eye", ["Goggles", "Sunglasses", "Protective Eyewear"]),
+    "Headbands": ("circle", ["Cotton Headbands", "Elastic Headbands", "Sweat Bands"]),
+    "Pocket Tools": ("toolbox", ["Multi-tools", "Keychain Tools"]),
+}
+
+# Standalone FOOTWEAR categories not already covered as a sub-category above
+# (they still show correctly in the header's "Footwear" menu via title matching)
+STANDALONE_FOOTWEAR = ["Cricket Footwear", "Basketball Footwear", "Table Tennis Footwear",
+                       "Hockey Footwear", "Trekking Footwear", "Swimming Beach Footwear"]
 
 
 def unique_slug(title):
@@ -66,11 +84,29 @@ def seed_categories():
     for i, (name, (icon, subs)) in enumerate(CATEGORIES.items(), start=1):
         parent, _ = ProductCategory.objects.get_or_create(
             title=name, parent=None,
-            defaults={'slug': unique_slug(name), 'icon': icon, 'display_order': i, 'is_active': True})
+            defaults={'slug': unique_slug(name), 'icon': icon, 'display_order': i,
+                     'nav_group': 'sport', 'is_active': True})
         for j, sub in enumerate(subs, start=1):
             ProductCategory.objects.get_or_create(
                 title=sub, parent=parent,
                 defaults={'slug': unique_slug(sub), 'display_order': j, 'is_active': True})
+
+    for i, (name, (icon, subs)) in enumerate(ACCESSORY_CATEGORIES.items(), start=1):
+        parent, _ = ProductCategory.objects.get_or_create(
+            title=name, parent=None,
+            defaults={'slug': unique_slug(name), 'icon': icon, 'display_order': i,
+                     'nav_group': 'accessory', 'is_active': True})
+        for j, sub in enumerate(subs, start=1):
+            ProductCategory.objects.get_or_create(
+                title=sub, parent=parent,
+                defaults={'slug': unique_slug(sub), 'display_order': j, 'is_active': True})
+
+    for i, title in enumerate(STANDALONE_FOOTWEAR, start=1):
+        ProductCategory.objects.get_or_create(
+            title=title, parent=None,
+            defaults={'slug': unique_slug(title), 'display_order': 500 + i,
+                     'nav_group': 'sport', 'is_active': True})
+
     print(f"Categories: {ProductCategory.objects.count()}")
 
 

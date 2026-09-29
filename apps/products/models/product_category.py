@@ -3,12 +3,21 @@ from django.urls import reverse
 
 
 class ProductCategory(models.Model):
+    NAV_GROUP_CHOICES = [
+        ('sport', 'Sport (shown under Categories menu)'),
+        ('accessory', 'Accessory (shown under Accessories menu)'),
+    ]
+
     title = models.CharField(max_length=150)
     slug = models.SlugField(max_length=170, unique=True)
     parent = models.ForeignKey(
         'self', on_delete=models.CASCADE, null=True, blank=True, related_name='children'
     )
     icon = models.CharField(max_length=50, blank=True, help_text="FontAwesome icon name, e.g. 'shuttlecock'")
+    nav_group = models.CharField(
+        max_length=20, choices=NAV_GROUP_CHOICES, default='sport',
+        help_text="Top-level categories only: which header dropdown this appears under."
+    )
     image = models.ImageField(upload_to='categories/', blank=True, null=True)
     display_order = models.PositiveIntegerField(default=1)
     is_active = models.BooleanField(default=True)

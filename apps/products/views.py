@@ -15,8 +15,6 @@ def product_list(request, slug=None):
         category_ids = [current_category.id] + list(
             current_category.children.filter(is_active=True).values_list('id', flat=True)
         )
-        # If it's a sub-category itself, just filter by its own id too
-        category_ids.append(current_category.id)
         products = products.filter(category_id__in=category_ids)
 
     query = request.GET.get('q', '').strip()

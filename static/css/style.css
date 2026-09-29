@@ -17,8 +17,10 @@ a{text-decoration:none}
 .header-search{max-width:280px}
 .cart-btn{position:relative;color:var(--hs-dark);font-size:20px}
 .cart-badge{position:absolute;top:-8px;right:-10px;background:var(--hs-green);color:#fff;font-size:11px;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
-.btn-wa{background:#25d366;color:#fff;font-weight:600;border-radius:50px;padding:7px 16px;font-size:13px}
-.btn-wa:hover{background:#1ebe5b;color:#fff}
+.btn-wa-header{background:#25d366;color:#fff;font-weight:100;border-radius:6px;padding:0;font-size:0;
+  width:44px;height:38px;display:inline-flex;align-items:center;justify-content:center}
+.btn-wa-header:hover{background:#1ebe5b;color:#fff}
+.btn-wa-header .fa-brands, .btn-wa-header .fab{font-weight:700!important;font-size:22px!important}
 .btn-hs{background:var(--hs-green);color:#fff;border:0;border-radius:50px;padding:10px 26px;font-weight:600;transition:.3s}
 .btn-hs:hover{background:var(--hs-green-dark);color:#fff;transform:translateY(-2px)}
 .btn-outline-hs{border:2px solid var(--hs-green);color:var(--hs-green);border-radius:50px;font-weight:600}
@@ -45,7 +47,7 @@ a{text-decoration:none}
 .stars{color:#f6ad55;font-size:13px}
 .service-mini{background:#fff;border-radius:16px;padding:28px;box-shadow:0 5px 20px rgba(0,0,0,.05);height:100%}
 .service-mini i{font-size:28px;color:var(--hs-green)}
-.testi-card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+.testi-card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 5px 20px rgba(0,0,0,.05);height:100%}
 .testi-card img{width:52px;height:52px;border-radius:50%;object-fit:cover}
 .site-footer{background:#111827;color:#a0aec0;padding:60px 0 0}
 .site-footer h5{color:#fff;font-weight:700;margin-bottom:18px}
@@ -59,7 +61,20 @@ a{text-decoration:none}
 .filter-card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
 .filter-card a{display:block;padding:5px 0;color:#4a5568;font-size:14px}.filter-card a.active,.filter-card a:hover{color:var(--hs-green);font-weight:600}
 .error-page{padding:120px 0;text-align:center}.error-page h1{font-size:110px;font-weight:800;color:var(--hs-green)}
-@media(max-width:991px){body{padding-top:96px}.hero h1{font-size:34px}.header-search{max-width:100%}.mega-menu{max-height:none}}
+.promo-bar{background:#111827;color:#ffc107;font-size:12.5px;font-weight:600;padding:6px 12px}
+@media(max-width:991px){
+  body{padding-top:96px}
+  .hero h1{font-size:34px}
+  .header-search{max-width:100%}
+  /* On mobile the navbar collapses into a stacked menu: dropdowns (incl. the
+     mega-menu) must render inline and full-width, not absolutely positioned,
+     or their links end up unreachable/behind other elements. */
+  .navbar-collapse{max-height:calc(100vh - 96px);overflow-y:auto}
+  .dropdown-menu{position:static!important;float:none;width:100%!important;max-width:100%;box-shadow:none;border:0;border-left:3px solid var(--hs-green);border-radius:0;margin-left:8px;padding:6px 0 6px 10px}
+  .mega-menu{width:100%!important;max-height:none;padding:6px 0 6px 10px;box-shadow:none;border-top:0}
+  .mega-menu .row{display:block}
+  .mega-col{margin-bottom:10px}
+}
 
 /* product card hover image swap */
 .product-card .img-wrap img{transition:opacity .35s ease,transform .5s ease}

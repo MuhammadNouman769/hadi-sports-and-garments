@@ -25,8 +25,14 @@ class SiteSettings(models.Model):
     # Socials
     facebook_url = models.URLField(blank=True)
     instagram_url = models.URLField(blank=True)
-    twitter_url = models.URLField(blank=True)
+    tiktok_url = models.URLField(blank=True)
     youtube_url = models.URLField(blank=True)
+
+    # Slim promo bar shown at the very top of the header (leave blank to hide)
+    promo_banner_text = models.CharField(
+        max_length=255, blank=True,
+        default='\U0001F69A Free Shipping on orders over Rs. 5,000'
+    )
 
     # Homepage banner
     banner_title = models.CharField(max_length=200, blank=True, default='Gear Up. Play Hard.')
