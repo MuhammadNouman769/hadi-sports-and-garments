@@ -70,8 +70,8 @@ hadi-sports-and-garments/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/MuhammadNouman769/hadisports_and_garments.git
-cd hadisports_and_garments
+git clone https://github.com/MuhammadNouman769/hadi-sports-and-garments.git
+cd hadi-sports-and-garments
 ```
 
 ### 2. Create and activate virtual environment
