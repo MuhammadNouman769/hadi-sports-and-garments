@@ -17,7 +17,7 @@ a{text-decoration:none}
 .header-search{max-width:280px}
 .cart-btn{position:relative;color:var(--hs-dark);font-size:20px}
 .cart-badge{position:absolute;top:-8px;right:-10px;background:var(--hs-green);color:#fff;font-size:11px;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
-.btn-wa-header{background:#25d366;color:#fff;font-weight:100;border-radius:6px;padding:0;font-size:0;
+.btn-wa-header{background: #25d366, im !important;;color:#fff;font-weight:100;border-radius:6px;padding:0;font-size:0;
   width:44px;height:38px;display:inline-flex;align-items:center;justify-content:center}
 .btn-wa-header:hover{background:#1ebe5b;color:#fff}
 .btn-wa-header .fa-brands, .btn-wa-header .fab{font-weight:700!important;font-size:22px!important}
