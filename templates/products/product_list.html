@@ -1,6 +1,10 @@
 {% extends 'base.html' %}
-{% load humanize %}
-{% block title %}{% if current_category %}{{ current_category.title }}{% else %}Shop{% endif %} | {{ site.site_name }}{% endblock %}
+{% load humanize seo_tags %}
+{% block title %}{% if current_category %}{{ current_category.title }} - Buy Online in Pakistan{% else %}Shop Sports Equipment &amp; Sportswear Online{% endif %}{% if page_obj.number > 1 %} - Page {{ page_obj.number }}{% endif %} | {{ site.site_name }}{% endblock %}
+{% block og_title %}{% if current_category %}{{ current_category.title }}{% else %}Shop Sports Equipment &amp; Sportswear{% endif %} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% if current_category %}Shop {{ current_category.title }} online in Pakistan from {{ site.site_name }}. {{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }} at great prices - order on WhatsApp, delivery across Pakistan.{% else %}Browse {{ page_obj.paginator.count }} sports products - cricket, football, badminton, tennis, fitness gear and sportswear. Best prices in Pakistan from {{ site.site_name }}.{% endif %}{% endblock %}
+{% block og_description %}{% if current_category %}Shop {{ current_category.title }} online in Pakistan from {{ site.site_name }}.{% else %}Browse sports products and sportswear from {{ site.site_name }}.{% endif %}{% endblock %}
+{% block jsonld %}{% if current_category %}{% breadcrumb_jsonld 'Home' '/' 'Shop' '/products/' current_category.title current_category.get_absolute_url %}{% else %}{% breadcrumb_jsonld 'Home' '/' 'Shop' '/products/' %}{% endif %}{% endblock %}
 {% block content %}
 <div class="page-banner"><div class="container text-center">
     <nav><ol class="breadcrumb justify-content-center">

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'apps.contact',
     'apps.testimonials',
     'apps.dashboard',
+    'apps.seo',
 ]
 
 MIDDLEWARE = [
@@ -70,6 +71,7 @@ TEMPLATES = [
                 'apps.main.context_processors.menu_services',
                 'apps.products.context_processors.categories_menu',
                 'apps.cart.context_processors.cart_summary',
+                'apps.seo.context_processors.seo',
             ],
         },
     },
@@ -149,3 +151,19 @@ MESSAGE_TAGS = {
 SITE_NAME = 'Hadi Sports'
 DEFAULT_WHATSAPP_NUMBER = os.environ.get('WHATSAPP_NUMBER', '923001234567')
 DEFAULT_CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'info@hadisports.com')
+
+
+# ==========================================================
+# SEO (see apps/seo and DEPLOYMENT.md)
+# ==========================================================
+# Public address of the live site, WITHOUT trailing slash. Used for canonical
+# links, sitemap.xml, sitemap.txt, robots.txt and structured data.
+SITE_URL = os.environ.get('SITE_URL', 'https://hadisports.com').rstrip('/')
+# Google Search Console - use ONE of: meta tag content, or the HTML file name (google1234abcd.html)
+GOOGLE_SITE_VERIFICATION = os.environ.get('GOOGLE_SITE_VERIFICATION', '')
+GOOGLE_VERIFICATION_FILE = os.environ.get('GOOGLE_VERIFICATION_FILE', '')
+# Bing Webmaster Tools - meta tag content (msvalidate.01) and/or BingSiteAuth.xml <user> code
+BING_SITE_VERIFICATION = os.environ.get('BING_SITE_VERIFICATION', '')
+BING_AUTH_CODE = os.environ.get('BING_AUTH_CODE', '')
+# IndexNow key (served at /<key>.txt); used by `manage.py submit_indexnow`
+INDEXNOW_KEY = os.environ.get('INDEXNOW_KEY', '')

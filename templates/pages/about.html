@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
+{% load seo_tags %}
 {% block title %}About Us | {{ site.site_name }}{% endblock %}
+{% block og_title %}About {{ site.site_name }}{% endblock %}
+{% block meta_description %}Learn about {{ site.site_name }} - a trusted Pakistani store for sports equipment and athletic apparel, serving athletes, clubs and schools with quality gear.{% endblock %}
+{% block jsonld %}{% breadcrumb_jsonld 'Home' '/' 'About Us' '/about/' %}{% endblock %}
+{% block og_description %}Learn about {{ site.site_name }} - a trusted Pakistani store for sports equipment and athletic apparel, serving athletes, clubs and schools with quality gear.{% endblock %}
 {% block content %}
 <div class="page-banner"><div class="container text-center">
     <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">

@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}FAQs | {{ site.site_name }}{% endblock %}
+{% load seo_tags %}
+{% block title %}FAQs - Orders, Delivery &amp; Returns | {{ site.site_name }}{% endblock %}
+{% block og_title %}FAQs | {{ site.site_name }}{% endblock %}
+{% block meta_description %}Answers to common questions about ordering, delivery, payment and returns at {{ site.site_name }}.{% endblock %}
+{% block og_description %}Answers to common questions about ordering, delivery, payment and returns at {{ site.site_name }}.{% endblock %}
+{% block jsonld %}{% faq_jsonld faq_list %}{% breadcrumb_jsonld 'Home' '/' 'FAQs' '/faqs/' %}{% endblock %}
 {% block content %}
 <div class="page-banner"><div class="container text-center">
     <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">

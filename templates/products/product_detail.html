@@ -1,6 +1,12 @@
 {% extends 'base.html' %}
-{% load humanize %}
-{% block title %}{{ product.title }} | {{ site.site_name }}{% endblock %}
+{% load humanize seo_tags %}
+{% block title %}{{ product.title }} - Buy Online in Pakistan | {{ site.site_name }}{% endblock %}
+{% block og_title %}{{ product.title }} | {{ site.site_name }}{% endblock %}
+{% block meta_description %}{% meta_text product.short_description|default:product.description 110 %} Price: Rs. {{ product.final_price|floatformat:0|intcomma }}.{% if product.in_stock %} In stock - order on WhatsApp.{% endif %}{% endblock %}
+{% block og_description %}{% meta_text product.short_description|default:product.description 150 %}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_image %}{{ seo_site_url }}{{ product.gallery_images.0 }}{% endblock %}
+{% block jsonld %}{% product_jsonld product reviews %}{% if product.category %}{% breadcrumb_jsonld 'Home' '/' 'Shop' '/products/' product.category.title product.category.get_absolute_url product.title product.get_absolute_url %}{% else %}{% breadcrumb_jsonld 'Home' '/' 'Shop' '/products/' product.title product.get_absolute_url %}{% endif %}{% endblock %}
 {% block content %}
 <div class="page-banner" style="padding:35px 0"><div class="container">
     <nav><ol class="breadcrumb mb-0">

@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
+{% load seo_tags %}
 {% block title %}Contact Us | {{ site.site_name }}{% endblock %}
+{% block og_title %}Contact {{ site.site_name }}{% endblock %}
+{% block meta_description %}Contact {{ site.site_name }} on WhatsApp, phone or email - {{ site.address }}. Questions about sports equipment, bulk orders or custom sportswear? We reply fast.{% endblock %}
+{% block jsonld %}{% breadcrumb_jsonld 'Home' '/' 'Contact Us' '/contact/' %}{% endblock %}
+{% block og_description %}Contact {{ site.site_name }} on WhatsApp, phone or email - {{ site.address }}. Questions about sports equipment, bulk orders or custom sportswear? We reply fast.{% endblock %}
 {% block content %}
 <div class="page-banner"><div class="container text-center">
     <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">

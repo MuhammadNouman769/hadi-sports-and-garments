@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
-{% load static humanize %}
+{% load static humanize seo_tags %}
+{% block title %}Buy Sports Goods &amp; Sportswear Online in Pakistan | {{ site.site_name }}{% endblock %}
+{% block og_title %}Buy Sports Goods &amp; Sportswear Online in Pakistan | {{ site.site_name }}{% endblock %}
+{% block meta_description %}Shop premium cricket, football, badminton, tennis &amp; fitness gear and sportswear from {{ site.site_name }}. Best prices, delivery across Pakistan, easy WhatsApp ordering.{% endblock %}
+{% block og_description %}Shop premium cricket, football, badminton, tennis &amp; fitness gear and sportswear from {{ site.site_name }}. Best prices, delivery across Pakistan, easy WhatsApp ordering.{% endblock %}
 {% block content %}
 <section class="hero" {% if site.banner_image %}style="background:linear-gradient(120deg,rgba(26,32,44,.85),rgba(26,32,44,.5)),url('{{ site.banner_image.url }}') center/cover"{% endif %}>
     <div class="container">
@@ -8,7 +12,7 @@
             <h1>{{ site.banner_title }}</h1>
             <p class="lead my-4">{{ site.banner_subtitle }}</p>
             <a href="{% url 'products:product-list' %}" class="btn btn-hs btn-lg me-2">Shop Now</a>
-            <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" class="btn btn-wa btn-lg"><i class="fab fa-whatsapp me-1"></i> Order on WhatsApp</a>
+            <a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" class="btn btn-hs btn-lg btn-wa "><i class="fab fa-whatsapp me-1"></i> Order on WhatsApp</a>
         </div></div>
     </div>
 </section>

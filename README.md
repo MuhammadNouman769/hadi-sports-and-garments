@@ -316,6 +316,13 @@ PostgreSQL
 
 ---
 
+## 🔎 SEO & Deployment
+
+Sitemap, robots.txt, Bing/Google verification, IndexNow and structured data are built in (`apps/seo`).
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for go-live and Google/Bing setup steps.
+
+---
+
 ## 🔐 Security
 
 For production deployment:

@@ -1,6 +1,11 @@
 {% extends 'base.html' %}
+{% load seo_tags %}
 {% load static %}
-{% block title %}Our Services | {{ site.site_name }}{% endblock %}
+{% block title %}Sports Equipment Services &amp; Custom Orders | {{ site.site_name }}{% endblock %}
+{% block og_title %}Our Services | {{ site.site_name }}{% endblock %}
+{% block meta_description %}Racket restringing, bat and hockey stick repair, custom sportswear and more from {{ site.site_name }}. See all sports equipment services we offer.{% endblock %}
+{% block jsonld %}{% breadcrumb_jsonld 'Home' '/' 'Services' '/services/' %}{% endblock %}
+{% block og_description %}Racket restringing, bat and hockey stick repair, custom sportswear and more from {{ site.site_name }}. See all sports equipment services we offer.{% endblock %}
 {% block extra_css %}
 <style>
 .services-container{padding:60px 0;background:#f8fafc}

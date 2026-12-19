@@ -4,6 +4,7 @@ from django.views.static import serve
 from apps.main.views import error_404, error_500
 
 urlpatterns = [
+    path('', include('apps.seo.urls')),  # robots.txt, sitemap.xml/.txt, Bing/Google verification
     path('', include('apps.main.urls')),
     path('', include('apps.products.urls')),
     path('cart/', include('apps.cart.urls')),
